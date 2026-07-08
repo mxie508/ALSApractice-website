@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asian Law Students' Association | University of Auckland</title>
+<meta name="description" content="The Asian Law Students' Association (ALSA) at the University of Auckland — community, advocacy, and opportunity for Asian law students.">
+
+<!-- ============================================================
+     HOW TO UPDATE THIS WEBSITE — quick guide for the exec
+     ============================================================
+     This is a single-file website. Everything lives in this one
+     index.html. To update:
+
+     1. NEWSLETTER: search for "NEWSLETTER ARCHIVE" below.
+        Copy one <article class="issue-card"> block, paste it at
+        the TOP of the grid, and edit the issue number, date,
+        title, blurb, and link.
+
+     2. EVENTS: search for "EVENTS LIST". Copy an
+        <li class="event"> block and edit.
+
+     3. EXEC TEAM: search for "EXEC TEAM". Copy a
+        <div class="exec-card"> block and edit.
+
+     4. LINKS: search for "SOCIAL LINKS" and "SIGNUP LINK" and
+        replace the href="#" placeholders with real URLs
+        (Instagram, LinkedIn, sign-up form, newsletter PDFs etc).
+
+     5. COLOURS: all brand colours are defined once in the
+        :root block at the top of the CSS. Change them there
+        and the whole site updates.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ================= BRAND TOKENS ================= */
+:root{
+  --maroon:      #5E1210;   /* primary — from newsletter banner */
+  --maroon-deep: #470D0C;   /* darker shade for footer / hover */
+  --lotus:       #A5312C;   /* mid red — lotus petals */
+  --lotus-light: #C4544E;   /* light red — inner petals */
+  --gold:        #D2A23E;   /* gold — scales, rules, eyebrows */
+  --gold-soft:   #E3C27C;   /* pale gold for text on maroon */
+  --cream:       #FBF7F0;   /* page background */
+  --ink:         #2B1B18;   /* body text */
+  --paper:       #FFFFFF;   /* cards */
+
+  --display: 'Playfair Display', Georgia, serif;
+  --body: 'Source Sans 3', -apple-system, 'Segoe UI', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+}
+
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.65;
+  font-size:1.0625rem;
+}
+
+img{max-width:100%;display:block;}
+a{color:var(--maroon);}
+a:focus-visible, button:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+/* Letterspaced gold eyebrow — matches the newsletter banner */
+.eyebrow{
+  font-family:var(--body);
+  font-weight:600;
+  font-size:0.8rem;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.section .eyebrow{color:var(--lotus);}
+
+/* Thin gold rule, like the one under ALSA on the banner */
+.gold-rule{
+  width:88px;height:2px;background:var(--gold);
+  border:none;margin:1.1rem auto;
+}
+
+/* ================= NAV ================= */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:var(--maroon);
+  border-bottom:1px solid rgba(210,162,62,0.35);
+}
+.nav-inner{
+  max-width:1080px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.7rem 1.25rem;
+}
+.nav-brand{
+  font-family:var(--display);font-weight:700;
+  font-size:1.35rem;letter-spacing:0.08em;
+  color:#fff;text-decoration:none;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.nav-brand svg{width:30px;height:30px;}
+.nav-links{display:flex;gap:1.4rem;list-style:none;}
+.nav-links a{
+  color:var(--gold-soft);text-decoration:none;
+  font-size:0.85rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.35rem 0;
+  border-bottom:2px solid transparent;
+}
+.nav-links a:hover{color:#fff;border-bottom-color:var(--gold);}
+.nav-toggle{display:none;}
+
+@media (max-width:760px){
+  .nav-toggle{
+    display:block;background:none;border:1px solid var(--gold-soft);
+    color:var(--gold-soft);border-radius:6px;
+    padding:0.35rem 0.7rem;font-size:0.9rem;font-family:var(--body);
+    cursor:pointer;
+  }
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--maroon-deep);flex-direction:column;gap:0;
+    padding:0.5rem 0;border-bottom:2px solid var(--gold);
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{display:block;padding:0.8rem 1.5rem;border-bottom:none;}
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:var(--maroon);
+  color:#fff;text-align:center;
+  padding:4.5rem 1.25rem 5rem;
+  position:relative;overflow:hidden;
+}
+.hero-lotus{width:190px;height:auto;margin:0 auto 1.8rem;}
+.hero h1{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(3.2rem,9vw,5.2rem);
+  letter-spacing:0.06em;line-height:1;
+}
+.hero .full-name{
+  font-family:var(--display);font-weight:500;font-style:normal;
+  font-size:clamp(1.05rem,2.6vw,1.4rem);
+  color:var(--gold-soft);letter-spacing:0.14em;
+  margin-top:1rem;
+}
+.hero p.tagline{
+  max-width:34rem;margin:1.6rem auto 0;
+  color:rgba(255,255,255,0.88);font-size:1.05rem;
+}
+.hero-actions{margin-top:2.2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn{
+  display:inline-block;text-decoration:none;
+  font-weight:700;font-size:0.9rem;letter-spacing:0.14em;text-transform:uppercase;
+  padding:0.85rem 1.9rem;border-radius:3px;
+  transition:transform .15s ease, background .15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-gold{background:var(--gold);color:var(--maroon-deep);}
+.btn-gold:hover{background:var(--gold-soft);}
+.btn-outline{border:1.5px solid var(--gold);color:var(--gold-soft);}
+.btn-outline:hover{background:rgba(210,162,62,0.15);color:#fff;}
+
+/* ================= SECTIONS ================= */
+.section{padding:4.5rem 1.25rem;}
+.section-inner{max-width:1080px;margin:0 auto;}
+.section-head{text-align:center;max-width:44rem;margin:0 auto 2.8rem;}
+.section-head h2{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(1.9rem,4.5vw,2.6rem);
+  color:var(--maroon);margin-top:0.6rem;
+}
+.section-head p{margin-top:0.9rem;color:#5a4a45;}
+
+.section-alt{background:#F3EBDD;}
+
+/* small lotus divider between sections */
+.lotus-divider{display:flex;justify-content:center;padding:0.4rem 0;background:var(--cream);}
+.lotus-divider svg{width:46px;height:auto;opacity:0.85;}
+
+/* ================= ABOUT ================= */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;
+}
+.about-grid h3{
+  font-family:var(--display);color:var(--maroon);
+  font-size:1.3rem;margin-bottom:0.6rem;
+}
+.about-grid .col p + p{margin-top:0.9rem;}
+.pillars{list-style:none;display:grid;gap:1rem;margin-top:0.4rem;}
+.pillars li{
+  background:var(--paper);border-left:4px solid var(--gold);
+  padding:1rem 1.2rem;border-radius:0 6px 6px 0;
+  box-shadow:0 1px 4px rgba(46,18,16,0.07);
+}
+.pillars strong{color:var(--maroon);display:block;font-size:1.05rem;}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+
+/* ================= NEWSLETTER ================= */
+.issue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.6rem;}
+.issue-card{
+  background:var(--maroon);color:#fff;border-radius:8px;
+  padding:2.1rem 1.8rem;display:flex;flex-direction:column;
+  box-shadow:0 3px 12px rgba(71,13,12,0.25);
+  transition:transform .15s ease;
+}
+.issue-card:hover{transform:translateY(-3px);}
+.issue-card .issue-label{
+  font-size:0.72rem;font-weight:600;
+  letter-spacing:0.32em;text-transform:uppercase;color:var(--gold);
+}
+.issue-card h3{
+  font-family:var(--display);font-weight:700;
+  font-size:1.55rem;margin:0.8rem 0 0.2rem;letter-spacing:0.03em;
+}
+.issue-card .card-rule{width:64px;height:2px;background:var(--gold);border:none;margin:0.9rem 0;}
+.issue-card p{color:rgba(255,255,255,0.86);font-size:0.97rem;flex:1;}
+.issue-card a{
+  margin-top:1.3rem;color:var(--gold-soft);font-weight:700;
+  text-decoration:none;font-size:0.85rem;letter-spacing:0.14em;text-transform:uppercase;
+}
+.issue-card a:hover{color:#fff;}
+.newsletter-signup{
+  margin-top:2.6rem;text-align:center;
+  background:var(--paper);border:1.5px solid var(--gold);
+  border-radius:10px;padding:2rem 1.5rem;max-width:40rem;
+  margin-left:auto;margin-right:auto;
+}
+.newsletter-signup h3{font-family:var(--display);color:var(--maroon);font-size:1.35rem;}
+.newsletter-signup p{margin:0.6rem 0 1.2rem;color:#5a4a45;}
+
+/* ================= EVENTS ================= */
+.events{list-style:none;display:grid;gap:1.1rem;max-width:46rem;margin:0 auto;}
+.event{
+  background:var(--paper);border-radius:8px;
+  display:flex;gap:1.3rem;align-items:center;
+  padding:1.15rem 1.4rem;
+  box-shadow:0 1px 5px rgba(46,18,16,0.08);
+}
+.event-date{
+  flex:0 0 auto;text-align:center;
+  background:var(--maroon);color:#fff;border-radius:6px;
+  padding:0.55rem 0.9rem;min-width:64px;
+}
+.event-date .d{font-family:var(--display);font-size:1.4rem;font-weight:700;line-height:1;}
+.event-date .m{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-soft);}
+.event-body h3{font-family:var(--display);color:var(--maroon);font-size:1.15rem;}
+.event-body p{font-size:0.95rem;color:#5a4a45;}
+
+/* ================= EXEC ================= */
+.exec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem;}
+.exec-card{
+  background:var(--paper);border-radius:8px;text-align:center;
+  padding:1.8rem 1.2rem;box-shadow:0 1px 5px rgba(46,18,16,0.08);
+  border-top:4px solid var(--gold);
+}
+.exec-card .role{
+  font-size:0.72rem;font-weight:700;letter-spacing:0.26em;
+  text-transform:uppercase;color:var(--lotus);
+}
+.exec-card h3{font-family:var(--display);color:var(--maroon);font-size:1.25rem;margin-top:0.5rem;}
+.exec-card p{font-size:0.92rem;color:#5a4a45;margin-top:0.5rem;}
+
+/* ================= JOIN / CONTACT ================= */
+.join{background:var(--maroon);color:#fff;text-align:center;}
+.join .eyebrow{color:var(--gold);}
+.join h2{font-family:var(--display);font-size:clamp(1.9rem,4.5vw,2.6rem);margin-top:0.6rem;}
+.join p{max-width:36rem;margin:1rem auto 0;color:rgba(255,255,255,0.88);}
+.socials{margin-top:1.8rem;display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;}
+.socials a{
+  color:var(--gold-soft);text-decoration:none;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;font-size:0.85rem;
+}
+.socials a:hover{color:#fff;}
+
+/* ================= FOOTER ================= */
+footer{
+  background:var(--maroon-deep);color:rgba(255,255,255,0.75);
+  text-align:center;padding:1.6rem 1.25rem;font-size:0.85rem;
+}
+footer .gold-rule{margin:0 auto 1rem;}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">
+      <!-- mini lotus mark -->
+      <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#D2A23E"><path d="M30 6c-2 5-6 8-6 12 0 3 3 6 6 6s6-3 6-6c0-4-4-7-6-12z" fill="#C4544E"/><path d="M18 16c1 5-1 9 1 13 1.5 2.6 5.4 3.5 8 2s3.5-5.4 2-8c-2-3.5-7-4-11-7z" fill="#A5312C"/><path d="M42 16c-1 5 1 9-1 13-1.5 2.6-5.4 3.5-8 2s-3.5-5.4-2-8c2-3.5 7-4 11-7z" fill="#A5312C"/><path d="M8 30c4 3 9 3 12 6 2.3 2.3 2.3 6.2 0 8.5s-6.2 2.3-8.5 0C8.5 41.5 9 36 8 30z" fill="#A5312C"/><path d="M52 30c-4 3-9 3-12 6-2.3 2.3-2.3 6.2 0 8.5s6.2 2.3 8.5 0C51.5 41.5 51 36 52 30z" fill="#A5312C"/><path d="M30 26c-3.5 4.5-8 7-8 12 0 4.4 3.6 8 8 8s8-3.6 8-8c0-5-4.5-7.5-8-12z" fill="#C4544E"/></g></svg>
+      ALSA
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav(this)">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#join">Join</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <!-- Lotus, scales & laurel emblem, recreated as SVG from the ALSA logo -->
+  <svg class="hero-lotus" viewBox="0 0 220 180" role="img" aria-label="ALSA emblem: scales of justice above a lotus flower, framed by laurel branches">
+    <!-- scales of justice -->
+    <g stroke="#D2A23E" stroke-width="4" fill="none" stroke-linecap="round">
+      <line x1="110" y1="14" x2="110" y2="60"/>
+      <line x1="64" y1="20" x2="156" y2="20"/>
+      <line x1="64" y1="20" x2="50" y2="46"/><line x1="64" y1="20" x2="78" y2="46"/>
+      <line x1="156" y1="20" x2="142" y2="46"/><line x1="156" y1="20" x2="170" y2="46"/>
+      <path d="M50 46 Q64 62 78 46 Z" fill="#D2A23E" stroke-width="2"/>
+      <path d="M142 46 Q156 62 170 46 Z" fill="#D2A23E" stroke-width="2"/>
+      <circle cx="110" cy="11" r="4" fill="#D2A23E" stroke="none"/>
+    </g>
+
+    <!-- lotus: petals fan out from a shared base, like the logo -->
+    <g>
+      <!-- outer fan, widest petals -->
+      <g transform="rotate(-66 110 130)"><path d="M110 74 C103 88 98 98 98 108 C98 119 103 127 110 130 C117 127 122 119 122 108 C122 98 117 88 110 74 Z" fill="#A5312C"/></g>
+      <g transform="rotate(66 110 130)"><path d="M110 74 C103 88 98 98 98 108 C98 119 103 127 110 130 C117 127 122 119 122 108 C122 98 117 88 110 74 Z" fill="#A5312C"/></g>
+      <!-- mid fan -->
+      <g transform="rotate(-44 110 130)"><path d="M110 68 C102 84 97 96 97 107 C97 119 103 127 110 130 C117 127 123 119 123 107 C123 96 118 84 110 68 Z" fill="#8E2323"/></g>
+      <g transform="rotate(44 110 130)"><path d="M110 68 C102 84 97 96 97 107 C97 119 103 127 110 130 C117 127 123 119 123 107 C123 96 118 84 110 68 Z" fill="#8E2323"/></g>
+      <!-- inner fan -->
+      <g transform="rotate(-22 110 130)"><path d="M110 64 C102 81 96 94 96 106 C96 119 103 128 110 131 C117 128 124 119 124 106 C124 94 118 81 110 64 Z" fill="#A5312C"/></g>
+      <g transform="rotate(22 110 130)"><path d="M110 64 C102 81 96 94 96 106 C96 119 103 128 110 131 C117 128 124 119 124 106 C124 94 118 81 110 64 Z" fill="#A5312C"/></g>
+      <!-- centre petal, rising between the pans -->
+      <path d="M110 58 C102 77 96 92 96 105 C96 119 103 128 110 131 C117 128 124 119 124 105 C124 92 118 77 110 58 Z" fill="#C4544E"/>
+      <!-- front cup petal -->
+      <path d="M110 108 C98 119 89 126 89 139 C89 152 98 161 110 161 C122 161 131 152 131 139 C131 126 122 119 110 108 Z" fill="#C4544E"/>
+      <path d="M110 120 C104 127 99 131 99 139 C99 146 104 151 110 151 C116 151 121 146 121 139 C121 131 116 127 110 120 Z" fill="#E0736B"/>
+    </g>
+
+    <!-- laurel branches, sweeping up both sides -->
+    <g fill="#D2A23E">
+      <!-- left branch -->
+      <path d="M82 166 Q48 160 26 124" stroke="#D2A23E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="72" cy="166" rx="11" ry="4.5" transform="rotate(-8 72 166)"/>
+      <ellipse cx="56" cy="161" rx="11" ry="4.5" transform="rotate(-22 56 161)"/>
+      <ellipse cx="42" cy="152" rx="11" ry="4.5" transform="rotate(-38 42 152)"/>
+      <ellipse cx="32" cy="140" rx="10" ry="4.5" transform="rotate(-55 32 140)"/>
+      <ellipse cx="26" cy="126" rx="9" ry="4" transform="rotate(-72 26 126)"/>
+      <!-- right branch -->
+      <path d="M138 166 Q172 160 194 124" stroke="#D2A23E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="148" cy="166" rx="11" ry="4.5" transform="rotate(8 148 166)"/>
+      <ellipse cx="164" cy="161" rx="11" ry="4.5" transform="rotate(22 164 161)"/>
+      <ellipse cx="178" cy="152" rx="11" ry="4.5" transform="rotate(38 178 152)"/>
+      <ellipse cx="188" cy="140" rx="10" ry="4.5" transform="rotate(55 188 140)"/>
+      <ellipse cx="194" cy="126" rx="9" ry="4" transform="rotate(72 194 126)"/>
+    </g>
+  </svg>
+
+  <p class="eyebrow">University of Auckland · Est. 2026</p>
+  <h1>ALSA</h1>
+  <hr class="gold-rule">
+  <p class="full-name">ASIAN LAW STUDENTS' ASSOCIATION</p>
+  <p class="tagline">Community, advocacy, and opportunity for Asian law students at the University of Auckland — and a home for everyone who wants to build a more representative profession.</p>
+  <div class="hero-actions">
+    <!-- SIGNUP LINK: replace href="#join" with your sign-up form URL if you have one -->
+    <a class="btn btn-gold" href="#join">Become a member</a>
+    <a class="btn btn-outline" href="#newsletter">Read the newsletter</a>
+  </div>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Who we are</p>
+      <h2>About ALSA</h2>
+      <hr class="gold-rule">
+      <p>The Asian Law Students' Association (Auckland) brings together students of Asian heritage — and friends of the community — studying law at the University of Auckland.</p>
+    </div>
+    <div class="about-grid">
+      <div class="col">
+        <h3>Our kaupapa</h3>
+        <p>Asian New Zealanders make up a significant and growing part of Aotearoa, but remain under-represented in the senior ranks of the legal profession. ALSA exists to change that — by building community among Asian law students, celebrating the cultures we bring with us, and opening doors into the profession.</p>
+        <p>We welcome members of all backgrounds. Whether you whakapapa to Asia or simply want to support a more diverse profession, there is a place for you here.</p>
+      </div>
+      <div class="col">
+        <ul class="pillars">
+          <li><strong>Community</strong> Social events, cultural celebrations, and a network of peers who get it.</li>
+          <li><strong>Advocacy</strong> A voice for Asian students within the law school and the wider profession.</li>
+          <li><strong>Opportunity</strong> Mentoring, firm connections, and career events with Asian lawyers and leaders.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lotus-divider" aria-hidden="true">
+  <svg viewBox="0 0 60 40"><g><path d="M30 4c-3 6-8 9-8 15 0 3 2 5 4 6l4 2 4-2c2-1 4-3 4-6 0-6-5-9-8-15z" fill="#A5312C"/><path d="M14 14c2 6 0 11 3 16 1.7 3 5.5 4 8.5 2l-4-12z" fill="#C4544E"/><path d="M46 14c-2 6 0 11-3 16-1.7 3-5.5 4-8.5 2l4-12z" fill="#C4544E"/><path d="M30 16c-4 5-9 7.5-9 13.5 0 5 4 9 9 9s9-4 9-9c0-6-5-8.5-9-13.5z" fill="#8E2323"/></g></svg>
+</div>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="section section-alt" id="newsletter">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">From the editor</p>
+      <h2>The ALSA Newsletter</h2>
+      <hr class="gold-rule">
+      <p>News, opportunities, member profiles, and everything happening in our corner of the law school — delivered each month.</p>
+    </div>
+
+    <!-- ============ NEWSLETTER ARCHIVE ============
+         To add a new issue: copy one <article> block below,
+         paste it FIRST inside .issue-grid, and update the
+         issue number, month, title, blurb, and href. -->
+    <div class="issue-grid">
+
+      <article class="issue-card">
+        <p class="issue-label">Issue 1 · June 2026</p>
+        <h3>The Inaugural Issue</h3>
+        <hr class="card-rule">
+        <p>Introducing ALSA: who we are, why we exist, and what's ahead for Semester Two. Plus meet the founding executive team.</p>
+        <!-- Replace href="#" with a link to the issue (PDF, Canva, or web page) -->
+        <a href="#">Read Issue 1 →</a>
+      </article>
+
+      <!-- TEMPLATE — duplicate and edit when Issue 2 is out:
+      <article class="issue-card">
+        <p class="issue-label">Issue 2 · July 2026</p>
+        <h3>Issue title here</h3>
+        <hr class="card-rule">
+        <p>One or two sentences teasing what's inside this issue.</p>
+        <a href="#">Read Issue 2 →</a>
+      </article>
+      -->
+
+    </div>
+
+    <div class="newsletter-signup">
+      <h3>Never miss an issue</h3>
+      <p>Sign up to get the newsletter straight to your inbox, along with event invites and opportunities.</p>
+      <!-- SIGNUP LINK: replace href="#" with your Google Form / mailing list link -->
+      <a class="btn btn-gold" href="#">Subscribe</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="section" id="events">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">What's on</p>
+      <h2>Upcoming Events</h2>
+      <hr class="gold-rule">
+    </div>
+
+    <!-- ============ EVENTS LIST ============
+         Copy an <li class="event"> block and edit the date,
+         title, and details. Delete events once they've passed. -->
+    <ul class="events">
+      <li class="event">
+        <div class="event-date" aria-hidden="true"><div class="d">TBC</div><div class="m">Sem 2</div></div>
+        <div class="event-body">
+          <h3>Semester Two Launch</h3>
+          <p>Our official launch event — kai, connections, and a look at what ALSA has planned. Details announced in the newsletter.</p>
+        </div>
+      </li>
+      <!-- TEMPLATE:
+      <li class="event">
+        <div class="event-date" aria-hidden="true"><div class="d">14</div><div class="m">Aug</div></div>
+        <div class="event-body">
+          <h3>Event name</h3>
+          <p>Short description — time, venue, and how to RSVP.</p>
+        </div>
+      </li>
+      -->
+    </ul>
+  </div>
+</section>
+
+<div class="lotus-divider" aria-hidden="true">
+  <svg viewBox="0 0 60 40"><g><path d="M30 4c-3 6-8 9-8 15 0 3 2 5 4 6l4 2 4-2c2-1 4-3 4-6 0-6-5-9-8-15z" fill="#A5312C"/><path d="M14 14c2 6 0 11 3 16 1.7 3 5.5 4 8.5 2l-4-12z" fill="#C4544E"/><path d="M46 14c-2 6 0 11-3 16-1.7 3-5.5 4-8.5 2l4-12z" fill="#C4544E"/><path d="M30 16c-4 5-9 7.5-9 13.5 0 5 4 9 9 9s9-4 9-9c0-6-5-8.5-9-13.5z" fill="#8E2323"/></g></svg>
+</div>
+
+<!-- ================= EXEC TEAM ================= -->
+<section class="section section-alt" id="team">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">The people</p>
+      <h2>Executive Team</h2>
+      <hr class="gold-rule">
+      <p>The founding executive for 2026. Say hi at an event or reach out any time.</p>
+    </div>
+
+    <!-- ============ EXEC TEAM ============
+         Copy a <div class="exec-card"> block and edit the role,
+         name, and blurb. Add photos later if you like. -->
+    <div class="exec-grid">
+      <div class="exec-card">
+        <p class="role">President</p>
+        <h3>Name here</h3>
+        <p>A short line about them — degree, year, and something human.</p>
+      </div>
+      <div class="exec-card">
+        <p class="role">Vice-President</p>
+        <h3>Name here</h3>
+        <p>A short line about them.</p>
+      </div>
+      <div class="exec-card">
+        <p class="role">Secretary</p>
+        <h3>Name here</h3>
+        <p>A short line about them.</p>
+      </div>
+      <div class="exec-card">
+        <p class="role">Treasurer</p>
+        <h3>Name here</h3>
+        <p>A short line about them.</p>
+      </div>
+      <div class="exec-card">
+        <p class="role">Newsletter Editor</p>
+        <h3>Name here</h3>
+        <p>A short line about them.</p>
+      </div>
+      <div class="exec-card">
+        <p class="role">Events Officer</p>
+        <h3>Name here</h3>
+        <p>A short line about them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOIN ================= -->
+<section class="section join" id="join">
+  <div class="section-inner">
+    <p class="eyebrow">Get involved</p>
+    <h2>Join ALSA</h2>
+    <hr class="gold-rule">
+    <p>Membership is open to all University of Auckland students. Sign up to become a member, get the newsletter, and hear about events first.</p>
+    <div class="hero-actions">
+      <!-- SIGNUP LINK: replace href="#" with your membership form -->
+      <a class="btn btn-gold" href="#">Sign up</a>
+      <!-- Replace with your club email address -->
+      <a class="btn btn-outline" href="mailto:alsa.auckland@gmail.com">Email us</a>
+    </div>
+    <!-- ============ SOCIAL LINKS ============ replace the hrefs -->
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <hr class="gold-rule">
+  <p>© 2026 Asian Law Students' Association · University of Auckland</p>
+</footer>
+
+<script>
+function toggleNav(btn){
+  const links = document.getElementById('navLinks');
+  const open = links.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+}
+// Close mobile menu after tapping a link
+document.querySelectorAll('.nav-links a').forEach(a =>
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.querySelector('.nav-toggle').setAttribute('aria-expanded','false');
+  })
+);
+</script>
+
+</body>
+</html>
